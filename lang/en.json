@@ -1,0 +1,313 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Player Character"
+    },
+    "Item": {
+      "skill": "Skill",
+      "weapon": "Weapons",
+      "armor": "Armor and Helmets",
+      "clothing": "Clothing",
+      "communication": "Communication Equipment",
+      "equipment": "General Equipment",
+      "medical": "Medical Equipment",
+      "ammunition": "Ammunition",
+      "award": "Decorations and Awards",
+      "record": "Service Record Entry",
+      "ammo": "Ammo"
+    }
+  },
+  "SETTINGS.ReconMacroShorthandN": "Shortened Macro Syntax",
+  "SETTINGS.ReconMacroShorthandL": "Enable a shortened macro syntax which allows referencing attributes directly, for example @str instead of @attributes.str.value. Disable this setting if you need the ability to reference the full attribute model, for example @attributes.str.label.",
+  "SETTINGS.ReconInitFormulaN": "Initiative Formula",
+  "SETTINGS.ReconInitFormulaL": "Enter an initiative formula, such as d20+@dex",
+  "RECON.ItemCreate": "Create Item",
+  "RECON.ItemEdit": "Edit Item",
+  "RECON.ItemDelete": "Delete Item",
+  "RECON.ItemNew": "New Item",
+  "RECON.NotifyInitFormulaUpdated": "Initiative formula was updated to",
+  "RECON.NotifyInitFormulaInvalid": "Initiative formula was invalid",
+  "RECON.NotifyGroupDuplicate": "Attribute group already exists.",
+  "RECON.NotifyGroupAttrDuplicate": "Attribute group already exists as an attribute.",
+  "RECON.NotifyGroupAlphanumeric": "Attribute group names may not contain spaces or periods.",
+  "RECON.NotifyGroupReserved": "Attribute group \"{key}\" is reserved and cannot be used.",
+  "RECON.NotifyAttrDuplicate": "Attribute key already exists as a group.",
+  "RECON.NotifyAttrInvalid": "Attribute keys may not contain spaces or periods.",
+  "RECON.ResourceMin": "Min",
+  "RECON.ResourceValue": "Value",
+  "RECON.ResourceMax": "Max",
+  "RECON.DefineTemplate": "Define as Template",
+  "RECON.UnsetTemplate": "Unset Template",
+  "RECON.NoTemplate": "No Template",
+  "RECON.AttributeKey": "Attribute Key",
+  "RECON.AttributeValue": "Value",
+  "RECON.AttributeLabel": "Label",
+  "RECON.AttributeDtype": "Data Type",
+  "RECON.DeleteGroup": "Delete group?",
+  "RECON.DeleteGroupContent": "Do you wish to delete this group? This will delete the following group and all attributes included in it: ",
+  "RECON.Create": "Create",
+  "RECON.New": "New",
+  "RECON": {
+
+    "exp" : {
+      "values":{
+        "futile":"3",
+        "clever":"6",
+        "crit1":"12",
+        "crit2":"20",
+        "selfSac":"40",
+        "needlessA":"3",
+        "reason":"6",
+        "minorE":"12",
+        "majorE":"25",
+        "greatE":"50",
+        "inCharacter":"6",
+        "teamwork":"20",
+        "needlessB":"-10",
+        "rash":"-25",
+        "teamworkB": "-35"
+      },
+      "description":{
+        "futile":"Clever, but futile idea.",
+        "clever":"Clever, useful idea or action.",
+        "crit1":"A critical plan or action that saves the character's life and/or a few comrades",
+        "crit2":"A critical plan or action that saves the entire group or many people",
+        "selfSac":"Self-sacrifice (or potential self-sacrifice) in a life and death situation (like leaping in front of gunfire meant for someone else, to save that person, even though likely to die, or offering own life to save the group or enduring torture without breaking).",
+        "needlessA":"Avoid needless contact.",
+        "reason":"Deductive reasoning and/or insight.",
+        "minorE":"Kill or subdue a minor enemy.",
+        "majorE":"Destroy or subdue a major enemy force.",
+        "greatE":"Destroy or subdue a great enemy force.",
+        "inCharacter":"Playing in character bonus.",
+        "teamwork":"Perfect teamwork bonus.",
+        "needlessB":"Needless contact (not avoided).",
+        "rash":"Rash or selfish action jeopardizes group or ally.",
+        "teamworkB": "Inferior teamwork penalty."
+      }
+    },
+    "Skill": {
+      "general": "General",
+      "weapon": "Weapon",
+      "heavy": "Heavy Weapon",
+      "melee": "Hand to Hand",
+      "mos": "MOS",
+      "Agility": "Agility"
+    },
+    "Ability": {
+      "strength": "Strength",
+      "alertness": "Alertness",
+      "agility": "Agility",
+      "Strength": "Strength",
+      "Alertness": "Alertness",
+      "Agility": "Agility"
+    },
+    "Ranks": {
+      "pe1": "Private (E-1)",
+      "pe2": "Private (E-2)",
+      "pfc": "Private first class (E-3)",
+      "spec4": "Specialist 4",
+      "corp": "Corporal (E-4)",
+      "spec5": "Specialist 5",
+      "sgt": "Sergeant (E-5)",
+      "spec6": "Specialist 6",
+      "ssgt": "Staff sergeant (E-6)",
+      "spec7": "Specialist 7",
+      "sgtfc": "Sgt first class (E-7)",
+      "msgt": "Master sergeant (E-8)",
+      "fsgt": "First sergeant (E-9)",
+      "ssm": "Staff Sgt major (E-9)",
+      "csm": "Cmd Sgt major (E-9)",
+      "wo" : "Warrant Officer",
+      "2lt": "Second Lieutenant",
+      "1lt": "First Lieutenant",
+      "cpt": "Captain",
+      "maj": "Major",
+      "ltc": "Lt Colonel",
+      "col": "Colonel",
+      "bg": "Brigadier General",
+      "mg": "Major General ",
+      "ltg": "Lt General ",
+      "gen": "General",
+      "ga": "General of the Army"
+      
+    
+    },
+    "MinorCharacteristics": {
+      "age": "Age",
+      "weight": "Weight",
+      "height": "Height"
+    },
+    "MOS": {
+      "Demolitions": "Demolitions",
+      "Grenadier": "Grenadier",
+      "HeavyWeapons": "Heavy Weapons",
+      "Intelligence": "Intelligence",
+      "Medic": "Medic",
+      "Point": "Point",
+      "Pigman": "Pigman",
+      "RTO": "RTO",
+      "Sniper": "Sniper",
+      "Pilot": "Airplane Pilot",
+      "Artillery": "Artillery Officer",
+      "DesertSpec": "Desert Climate Specialist",
+      "HelicopterPilot": "Helicopter Pilot",
+      "ColdSpec": "Cold Climate Specialist",
+      "PBRCaptain": "PBR Captain",
+      "TrackCommander": "Track Commander"
+    },
+    "HitLoc": {
+      "1": "Brain (fatal)",
+      "3": "Left eye",
+      "4": "Right eye",
+      "5": "Nose",
+      "6": "Jaw",
+      "7": "Larynx",
+      "8": "Left Shoulder",
+      "9": "Left Upper arm",
+      "11": "Left Elbow",
+      "12": "Left Forearm",
+      "14": "Left Wrist",
+      "15": "Left Hand",
+      "16": "Left Finger",
+      "17": "Left Thumb",
+      "18": "Right Shoulder",
+      "19": "Right Upper arm",
+      "21": "Right Elbow",
+      "22": "Right Forearm",
+      "24": "Right Wrist",
+      "25": "Right Hand",
+      "26": "Right Finger",
+      "27": "Right Thumb",
+      "28": "Chest",
+      "48": "Abdomen",
+      "63": "Groin",
+      "67": "Left hip",
+      "71": "Left Thigh",
+      "76": "Left Knee",
+      "77": "Left Calf",
+      "81": "Left Ankle",
+      "82": "Left Foot",
+      "84": "Right hip",
+      "88": "Right Thigh",
+      "93": "Right Knee",
+      "94": "Right Calf",
+      "98": "Right Ankle",
+      "99": "Right Foot"
+    },
+    "Items": {
+      "Categories": {
+        "everythingelse": "Everything Else",
+        "starshipstuff": "Starship Equipment",
+        "AbilityScoreIncrease": "Ability Score Increases",
+        "Archetypes": "Archetypes",
+        "Armor": "Helmets and Armor",
+        "armor": "Helmets and Armor",
+        "Ammunition": "Ammunition",
+        "ammo": "Ammunition",
+        "ArmorUpgrades": "Armor Upgrades",
+        "Augmentations": "Cybertech",
+        "Classes": "Classes",
+        "Clothing": "Clothing and Accessories",
+        "Communication": "Communications",
+        "Computer": "Computers",
+        "Consumables": "Consumables",
+        "Containers": "Containers",
+        "DroneChassis": "X (Drone Chassis)",
+        "DroneMods": "Drone Mods",
+        "Equipment": "Equipment",
+        "equipment": "Equipment",
+        "Feats": "Feats",
+        "Goods": "Goods",
+        "HybridItems": "Hybrid Items",
+        "MagicItems": "Magic Items",
+        "Medical": "Medical Gear",
+        "Miscellaneous": "Miscellaneous Gear",
+        "MiscellaneousItems": "Miscellaneous Items",
+        "Pharmaceutical": "Pharmaceuticals",
+        "Professional": "Professional Equipment",
+        "Profession": "Profession",
+        "Races": "Races",
+        "Sensor": "Sensors",
+        "Shields": "Shields",
+        "Spells": "Spells",
+        "Survival": "Survival Gear",
+        "TechnologicalItems": "Technological Items",
+        "Perks": "Perks",
+        "Flaws": "Flaws",
+        "Achievements": "Achievements",
+        "VehicleAttacks": "Vehicle Attacks",
+        "VehicleSystems": "Vehicle Systems",
+        "WeaponAccessories": "Weapon Accessories",
+        "WeaponFusions": "Weapon Fusions",
+        "Weapons": "Weapons",
+        "weapon": "Weapons",
+        "record": "Service Record Entry",
+        "Record": "Service Record Entry",
+        "award": "Decoration or Award ",
+        "Award": "Decoration or Award "
+      }
+    },
+    "ActorSheet": {
+      "Skills": {
+        "Categories": {
+          "weapon": "Specific Weapon Skills",
+          "baseweapon": "Base Weapon Skills",
+          "heavy": "Heavy Weapon Skills",
+          "melee": "Melee Weapon Skills",
+          "general": "General Skills",
+          "mos": "MOS Skills"
+        }
+      },
+      "Inventory": {
+        "Item": {
+          "ItemEdit": "Edit Item",
+          "ItemDelete": "Delete Item",
+          "Equip": "Carry Item",
+          "Unequip": "Stow Item"
+        }
+      },
+      "Record": {
+        "Categories": {
+          "Record": "Service Record",
+          "Training": "Training and Grades",
+          "Award": "Decorations and Awards",
+          "Equip": "Carry Item",
+          "Unequip": "Stow Item"
+        }
+      }
+    },
+    "InventoryCapacity": "Cap",
+    "InventoryUsage": "Use",
+    "InventoryAdd": "Add",
+    "Damage": {
+      "Full": "Full",
+      "Half": "Half",
+      "Onethird": "1/3",
+      "Twothird": "2/3",
+      "Title": {
+        "Damage": "Damage",
+        "Healing": "Healing"
+      }
+    },
+  "projectile":
+  {"type" : {
+    "fmj" : "Rifle Full Metal Jacket",
+    "fmjp" : "Pistol Full Metal Jacket",
+    "hollow" : "Hollow Point",
+    "ballistic": "Ballistic Tip",
+    "soft" : "Soft Point",
+    "dumb" : "Dumb-Dumb",
+    "explodive" : "Explosive",
+    "buckshot": "Shot",
+    "flechette": "Flechette",
+     "slug": "Slug"
+
+  }
+}
+
+  },
+  "recon": {
+    "ReconItemSheetFull": "Editable Sheet",
+    "ReconItemSheet": "Game Sheet"
+  }
+}

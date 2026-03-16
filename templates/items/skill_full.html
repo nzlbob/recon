@@ -1,0 +1,347 @@
+<form class="flexcol {{cssClass}}" autocomplete="off">
+    {{console "skill_full.html"}}
+    {{console this}}
+    <header style="flex-grow: 0;">
+        <table class="SubCharHeaderTable">
+            <tbody>
+                <tr>
+
+                    <td class="titlecells">TYPE</td>
+
+                    <td style="text-align: center;">
+                        <label>{{#if isBase}} Base {{/if}}Skill</label>
+                    </td>
+                    <td class="titlecells">Effectness</td>
+                    <td style="text-align: center;">
+                        <label>{{systemData.attributes.effectivness}}</label>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <td class="itemimage" colspan="4">
+                        <img class="skill-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+                    </td>
+                <tr>
+                <tr>
+                    <td colspan="4">
+                        <input name="name" type="text" value="{{data.name}}" placeholder="Name" />
+                    </td>
+                <tr>
+
+
+
+
+            <tbody>
+        </table>
+
+
+
+    </header>
+
+    {{!-- Sheet Tab Navigation --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="description">Description</a>
+        <a class="item" data-tab="attributes">Attributes</a>
+    </nav>
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body">
+
+        {{!-- Description Tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+            {{editor descriptionHTML target="system.description" button=true editable=editable engine="prosemirror"}}
+        </div>
+
+        {{!-- Attributes Tab --}}
+        <div class="tab" data-group="primary" data-tab="attributes" style="overflow:scroll;">
+            <table class="SubCharHeaderTable">
+                <tbody>
+
+                    {{#if true }}
+
+                    <tr>
+
+                        <td class="titlecell">Skill Type</td>
+
+                        <td>
+                            <select name="system.attributes.subtype">
+                                {{selectOptions config.skillSubTypes selected=systemData.attributes.subtype
+                                blank="Select" localize=true}}
+
+                            </select>
+                            {{console "SkillFull 74"}}
+                            {{console this}}
+                        </td>
+                        <td style="width: 35%;">
+                            <label data-tooltip="Is this a Rolled Base skill(x) or a subsidiary of a base skill( )"
+                                class="checkbox"><input type="checkbox" {{checked isBase}}
+                                    name="system.attributes.broad" /> Base</label>
+                        </td>
+
+                        <td style="width: 35%;">
+                            <label data-tooltip="Can Skill points be used to increase grades" class="checkbox"><input
+                                    type="checkbox" {{checked systemData.attributes.addRanks}}
+                                    name="system.attributes.addRanks" /> Grades</label>
+                        </td>
+
+                    </tr>
+
+                    {{/if}}
+                    {{#if (not isBase) }}
+                    <tr>
+                        <td class="titlecells">Base Skill</td>
+                        <td colspan="4">
+                            <input name="system.attributes.baseSkill" type="text"
+                                value="{{systemData.attributes.baseSkill}}" placeholder="Enter Base Skill" />
+
+                        </td>
+                    </tr>
+
+                    {{/if}}
+
+
+                    <tr>
+                        <td class="titlecells">Base Effectivness</td>
+                        <td>
+                            <input name="system.attributes.base" type="number" value="{{systemData.attributes.base}}" />
+                        </td>
+
+
+                        <td rowspan="2" colspan="2">
+                            <select style="width: 100%;" name="system.attributes.baseAbility">
+                                {{selectOptions config.abilities selected=systemData.attributes.baseAbility
+                                blank="Select" localize=true}}
+
+                            </select>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td class="titlecells">Bonus</td>
+                        <td colspan="1">
+                            <input name="system.attributes.bonus" type="number"
+                                value="{{systemData.attributes.bonus}}" />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="4">
+                            <div class="tab attributes" data-group="primary" data-tab="attributes">
+                                <button class="rollinitialskill" data-skill="{{document._id}}"> Roll Base Effectiveness
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="titlecells">Minimum</td>
+                        <td
+                            data-tooltip="Format R:30 / M:30 <br>Re-roll if less than 30 <br>Minimum is 40 - Bump roll to 40">
+                            <input name="system.attributes.minimum" type="text"
+                                value="{{systemData.attributes.minimum}}" />
+                        </td>
+
+                        {{#if systemData.attributes.addRanks}}
+                        <td class="titlecells">Grade</td>
+                        <td>
+                            <input name="system.attributes.ranks" type="number"
+                                value="{{systemData.attributes.ranks}}" />
+                        </td>
+
+                        {{/if}}
+                    </tr>
+                    {{#if isFirearm}}
+                    <tr>
+                        <td class="titlecell">Auto/Semi</td>
+                        <td>
+                            <label
+                                data-tooltip="Select this if the weapon can be fired in Semi and Auto (not Machine Guns)"
+                                class="checkbox"><input type="checkbox" {{checked isSelectable}}
+                                    name="system.selectable" /> Selectable</label>
+                        </td>
+                        <td>
+                            <label data-tooltip="Select = Automatic fire mode (not Machine Guns)"
+                                class="checkbox"><input type="checkbox" {{checked isSelection}}
+                                    name="system.selected" /> Selected</label>
+                        </td>
+                    </tr>
+                    {{/if}}
+                    {{#if drolls.recon}}
+                    <tr>
+                        <td class="titlecells">Recon Damage</td>
+                        <td colspan="4">
+                            <input name="system.attributes.reconDamage" type="text"
+                                value="{{systemData.attributes.reconDamage}}" placeholder="Enter Damage" />
+                        </td>
+                    </tr>
+                    {{/if}}
+                </tbody>
+            </table>
+            {{#if drolls.badass}}
+            {{#if isMelee}}
+            <table class="SubCharHeaderTable">
+                <thead>
+                    <tr>
+                        <th colspan="6">
+                            Badass Melee Damage
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td class="titlecells" data-tooltip="Calculated Damage">Calculated Damage</td>
+                        <td>
+                            <input disabled value="{{item.damage}}" />
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+
+                    </tr>
+                    <tr>
+                        <td class="titlecells">Weap Type</td>
+                        <td>
+                            <select name="system.attributes.meleeWeaponType">
+                                {{selectOptions config.meleeWeaponTypes selected=systemData.attributes.meleeWeaponType
+                                blank="Select" localize=true}}
+                            </select>
+                        </td>
+                        <td class="titlecells">Dmg Type</td>
+                        <td>
+                            <select name="system.attributes.meleeDamageType">
+                                {{selectOptions config.meleeDamageTypes selected=systemData.attributes.meleeDamageType
+                                blank="Select" localize=true}}
+                            </select>
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+
+
+                        <td class="titlecells" data-tooltip="Projectile weight in lbs.">Projectile Weight</td>
+                        <td>
+                            <input name="system.attributes.ballistics.weight" type="number"
+                                value="{{systemData.attributes.ballistics.weight}}" placeholder="lbs" />
+                        </td>
+                        {{#if isRanged}}
+                        <td class="titlecells" data-tooltip="FMJ Maximum Effective Range">Max Range</td>
+                        <td>
+                            <input name="system.attributes.ballistics.mer" type="number"
+                                value="{{systemData.attributes.ballistics.mer}}" />
+                        </td>
+                        <td class="titlecells" data-tooltip="fps">Velocity</td>
+                        <td>
+                            <input name="system.attributes.ballistics.velocity" type="number"
+                                value="{{systemData.attributes.ballistics.velocity}}" placeholder="fps" />
+                        </td>
+
+                        {{else}}
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        {{/if}}
+
+                    </tr>
+                </tbody>
+            </table>
+            {{/if}}
+            {{#if isFirearm}}
+            <table class="SubCharHeaderTable">
+                <thead>
+                    <tr>
+                        <th colspan="6">
+                            Ballistics Based Damage
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td class="titlecells" data-tooltip="Calculated Damage">Damage</td>
+                        <td>
+                            <input disabled value="{{item.damage}}" />
+
+                        </td>
+                        <td class="titlecells">Type</td>
+                        <td>
+                            <select name="system.attributes.ballistics.type">
+                                {{selectOptions config.ballistics.type selected=systemData.attributes.ballistics.type
+                                blank="Select" localize=true}}
+                            </select>
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+
+                        <td class="titlecells" data-tooltip="fps">Muzzle Vel.</td>
+                        <td>
+                            <input name="system.attributes.ballistics.velocity" type="number"
+                                value="{{systemData.attributes.ballistics.velocity}}" placeholder="grains" />
+                        </td>
+                        <td class="titlecells" data-tooltip="Projectile weight in grains">Projectile Weight</td>
+                        <td>
+                            <input name="system.attributes.ballistics.weight" type="number"
+                                value="{{systemData.attributes.ballistics.weight}}" placeholder="fps" />
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+
+                        <td class="titlecells" data-tooltip="Projectile Caliber">Caliber</td>
+                        <td>
+                            <input name="system.attributes.ballistics.cal" type="text"
+                                value="{{systemData.attributes.ballistics.cal}}" />
+                        </td>
+                        <td class="titlecells" data-tooltip="Projectile Diameter (00 = 9 x 0.330in)">Dia</td>
+                        <td>
+                            <input name="system.attributes.ballistics.dia" type="number"
+                                value="{{systemData.attributes.ballistics.dia}}" />
+                        </td>
+                        <td class="titlecells" data-tooltip="FMJ Maximum Effective Range">Max Range</td>
+                        <td>
+                            <input name="system.attributes.ballistics.mer" type="number"
+                                value="{{systemData.attributes.ballistics.mer}}" />
+                        </td>
+                    </tr>
+                    <tr>
+
+                        <td class="titlecells" data-tooltip="Projectile Brand">Brand</td>
+                        <td>
+                            <input name="system.attributes.ballistics.brand" type="text"
+                                value="{{systemData.attributes.ballistics.brand}}" />
+                        </td>
+                        <td class="titlecells" data-tooltip="Projectile Name">Name</td>
+                        <td colspan="3">
+                            <input name="system.attributes.ballistics.name" type="text"
+                                value="{{systemData.attributes.ballistics.name}}" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            {{/if}}
+            {{/if}}
+
+            <!--
+        "ballistics": 
+          "type":"",
+          "cal":"",
+          "brand": "",
+          "name":"",
+          "id":"",
+          "velocity" : 0,
+          "weight" : 0,
+          "cd": 1,
+          "mer": 1000                    
+-->
+
+        </div>
+    </section>

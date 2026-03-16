@@ -1,0 +1,164 @@
+<form class="flexcol {{cssClass}}" autocomplete="off">
+    {{console "skill.html"}}
+    {{console this}}
+    <header style="flex-grow: 0;">
+        <table class="SubCharHeaderTable">
+            <tbody>
+                <tr>
+                    
+                        <td class="titlecells">TYPE</td>
+                  
+                        <td style="text-align: center;">
+                        <label >{{#if isBase}} Base {{/if}}Skill</label> 
+                    </td>
+                    <td class="titlecells">Effectness</td>
+                    <td style="text-align: center;">
+                        <label   >{{systemData.attributes.effectivness}}</label>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <td class="itemimage" colspan="4">
+                        <img class="skill-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+                    </td>
+                <tr>
+                <tr>
+                    <td colspan="4">
+                        <input name="name" type="text" value="{{data.name}}" placeholder="Name" />
+                    </td>
+                <tr>
+
+
+
+
+            <tbody>
+        </table>
+
+
+
+    </header>
+
+    {{!-- Sheet Tab Navigation --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="description">Description</a>
+        <a class="item" data-tab="attributes">Attributes</a>
+    </nav>
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body" style="overflow:scroll;" >
+
+        {{!-- Description Tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+            {{editor descriptionHTML target="system.description" button=true editable=editable engine="prosemirror"}}
+        </div>
+
+        {{!-- Attributes Tab --}}
+        <div class="tab" data-group="primary" data-tab="attributes" style="overflow:scroll;">
+        <table class="SubCharHeaderTable">
+            <tbody>
+
+             
+
+                <tr>
+                    
+                        <td class="titlecell">Skill Type</td>
+                        
+                            <td colspan="2">
+
+                                <label>{{localize (append "RECON.Skill." systemData.attributes.subtype)}}</label>
+
+                    </td>
+                    <td> </td>
+                    <td> </td>
+                </tr>
+
+                {{#if (not isBase)}}
+                <tr>
+                    <td class="titlecells">Base Skill</td>
+                    <td colspan="4">
+                        <input {{#if (not isGM)}} disabled {{/if}} name="system.attributes.baseSkill" type="text"
+                            value="{{systemData.attributes.baseSkill}}" placeholder="Enter Base Skill" />
+
+                    </td>
+                </tr>
+                {{/if}}
+
+
+
+                {{#if isOnActor }}
+                {{#if isRolled }}
+
+                <tr>
+                    <td class="titlecells">Base Effectivness</td>
+                    <td colspan="1">
+                        <input {{#if (not isGM)}} disabled {{/if}} name="system.attributes.base" type="number"
+                            value="{{systemData.attributes.base}}" placeholder="Unit" />
+                    </td>
+                
+                
+                    {{#if isAbility }}
+                    <td> ({{localize (append "RECON.Ability." systemData.attributes.baseAbility)}}) </td> 
+                    {{/if}}
+
+                </tr>
+
+                <tr>
+                    <td class="titlecells">Bonus</td>
+                    <td colspan="1">
+                        <input  name="system.attributes.bonus" type="number"
+                            value="{{systemData.attributes.bonus}}"  />
+                    </td>  
+                </tr>
+
+                {{#if systemData.attributes.addRanks}}
+                <tr>
+                
+                
+                
+                    <td class="titlecells">Grade</td>
+                    <td>
+                        <input name="system.attributes.ranks" type="number"
+                            value="{{systemData.attributes.ranks}}" />
+                    </td>
+                </tr>
+
+                {{/if}}
+                {{else}}
+                {{#if isBase}}
+                <tr>
+                    <td colspan="3">
+                        <div class="tab attributes" data-group="primary" data-tab="attributes">
+                            <button  style="width: 95%;" class="rollinitialskill" data-skill="{{document._id}}"> Roll Base Effectiveness
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {{/if}}
+                {{/if}}
+
+                {{/if}}
+                {{#if systemData.attributes.selectable}}
+                <tr>
+                
+
+                        <td  class="titlecell">Auto Fire</td>
+                        <td>
+                <td  colspan="2"  >
+                    <label class="checkbox"><input type="checkbox" {{checked isSelection}}
+                            name="system.selected" /> Selected</label>
+
+                </td>
+            </tr>
+            {{/if}}
+                <tr>
+                    <td class="titlecells">Damage</td>
+                    <td colspan="2">
+                        <input disabled type="text" value="{{item.damage}}"  />
+
+                    </td>
+
+                </tr>
+            </tbody>
+        </table></div>

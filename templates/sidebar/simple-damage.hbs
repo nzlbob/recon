@@ -1,0 +1,60 @@
+<div class="chat-card" {{#if tokenId}}data-token-id="{{tokenId}}" {{/if}}>
+    {{console "simple-damage.hbs"}}
+    {{console this}}
+    <table>
+        <thead>
+            <th>
+                {{#if isHealing}}{{localize "RECON.Damage.Title.Healing"}}
+                {{else}}{{localize "RECON.Damage.Title.Damage"}}: {{item.name}}{{/if}}
+            </th>
+        </thead>
+        <tbody>
+            <td>
+                <div class="dice-roll" data-action="expandRoll">
+                    <div class="dice-result">
+                        <div class="dice-formula">{{rolls.formula}}</div>
+                        <div class="dice-tooltip">
+                            {{#each rolls.dice as |rolled|}}
+                            <section class="tooltip-part">
+                                <div class="dice">
+                                    <header class="part-header flexrow">
+                                        <span class="part-formula">{{rolled.formula}}</span>
+                                        <span class="part-total">{{rolled.total}}</span>
+                                    </header>
+                                    <ol class="dice-rolls">
+                                        {{#each rolled.results as |die|}}
+                                        <li class="roll die d{{../rolled.faces}} ">{{die.result}}</li>
+                                        {{/each}}
+                                    </ol>
+                                </div>
+                            </section>
+                            {{/each}}
+                        </div>
+                        <h4 class="dice-total">{{rolls.total}} </h4>
+                    </div>
+                </div>
+            </td>
+        </tbody>
+    </table>
+
+    <div class="flexcol card-buttons">
+        <div class="card-button-group flexcol">
+            {{#if isHealing}}
+            <div class="flexrow">
+                <button data-action="damage">{{ localize "SFRPG.Damage.Title" }}</button>
+
+                <button type="button" data-action="applyDamage" data-value="-{{roll.halfValue}}">{{localize
+                    "PF1.ApplyHalf"}}</button>
+            </div>
+            {{else}}
+            <div class="flexrow apply-damage">
+                <button data-action="damage" data-item-id={{item._id}} data-value="{{damage.full}}">{{ localize "RECON.Damage.Full" }}</button>
+                <button data-action="damage" data-item-id={{item._id}} data-value="{{damage.half}}">{{ localize "RECON.Damage.Half" }}</button>
+                <button data-action="damage" data-item-id={{item._id}} data-value="{{damage.onethird}}">{{ localize "RECON.Damage.Onethird" }}</button>
+                <button data-action="damage" data-item-id={{item._id}} 1914444data-value="{{damage.twothird}}">{{ localize "RECON.Damage.Twothird"
+                    }}</button>
+            </div>
+            {{/if}}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+{
+  "id": "recon",
+  "version": "0.14",
+  "title": "Recon",
+  "url": "",
+  "description": "Recon OK",
+  "license": "LICENSE.txt",
+  "authors": [
+    {
+      "name": "Bob",
+      "url": "https://foundryvtt.com"
+    }
+  ],
+  "esmodules": ["module/recon.js"],
+  "styles": ["styles/recon.css"],
+  "packs": [],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pl",
+      "name": "Polski",
+      "path": "lang/pl.json"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351"
+  },
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+  "initiative": "@attributes.init + 1d100",
+  "primaryTokenAttribute": "strength",
+  "secondaryTokenAttribute": "",
+  "manifest": "",
+  "download": ""
+}

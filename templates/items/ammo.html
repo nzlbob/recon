@@ -1,0 +1,172 @@
+<form  class="flexcol {{cssClass}}" autocomplete="off">
+    {{console this}}
+    <header style="flex-grow: 0;">
+        <table style="flex-basis: content;" class="SubCharHeaderTable">
+            <tbody>
+                <tr>
+                    
+                        <td class="titlecells">TYPE: </td>
+                  
+                        <td style="text-align: left;">
+                        <label >{{ localize (append "RECON.Items.Categories." item.type)}} </label> 
+                    </td>
+                    <td></td> 
+                    <td style="text-align: center;">
+                      
+
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <td class="itemimage" colspan="4">
+                        <img class="skill-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+                    </td>
+                <tr>
+                <tr>
+                    <td colspan="4">
+                        <input name="name" type="text" value="{{data.name}}" placeholder="Name" />
+                    </td>
+                <tr>
+
+
+
+
+            <tbody>
+        </table>
+
+
+
+    </header>
+
+    {{!-- Sheet Tab Navigation --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="description">Description</a>
+        <a class="item" data-tab="attributes">Attributes</a>
+    </nav>
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body"  >
+
+        {{!-- Description Tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+            {{editor descriptionHTML target="system.description" button=true editable=editable engine="prosemirror"}}
+        </div>
+
+        {{!-- Attributes Tab --}}
+        <div class="tab" data-group="primary" data-tab="attributes" >
+        <table class="SubCharHeaderTable">
+            <tbody>
+
+               
+
+                <tr>
+                    <td class="titlecells">Weight</td>
+                    <td>
+                        <input  name="system.weight" type="number"
+                            value="{{systemData.weight}}" placeholder="Weight" />
+                    </td>
+                    <td class="titlecells">Quantity</td>
+                    <td>
+                        <input  name="system.quantity" type="number"
+                            value="{{systemData.quantity}}" placeholder="Quantity" />
+                    </td>
+                    <td style="width: 60px;" >
+                        <label class="checkbox"><input type="checkbox" {{checked isCarried}}
+                                name="system.carried" /> Carried</label>
+    
+                    </td>
+                </tr>
+                <tr>
+                    <td class="titlecells">Price</td>
+                    <td >
+                        <input  name="system.cost" type="number"
+                            value="{{systemData.cost}}" placeholder="Price (USD)" />
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="titlecells">Recon Damage</td>
+                    <td colspan="4">
+                        <input name="system.attributes.reconDamage" type="text" value="{{systemData.attributes.reconDamage}}"
+                            placeholder="Enter Damage" />
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+        </table>
+
+       
+
+                    <table class="SubCharHeaderTable">
+                        <tbody>
+                    <th colspan="4">
+                        Ballistics Based Damage
+                    </th>
+                    <tr>
+
+                        <td class="titlecells"data-tooltip="Calculated Damage">Damage</td>
+                        <td>
+                            <input disabled  value="{{item.damage}}" />
+
+                        </td>
+                        <td class="titlecells">Type</td>
+                        <td >
+                            <select name="system.attributes.ballistics.type">
+                                {{selectOptions config.ballistics.type selected=systemData.attributes.ballistics.type
+                                blank="Select" localize=true}}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+
+                        <td class="titlecells" data-tooltip="fps">Muzzle Vel.</td>
+                        <td>
+                            <input name="system.attributes.ballistics.velocity" type="number"
+                                value="{{systemData.attributes.ballistics.velocity}}" placeholder="fps" />
+                        </td>
+                        <td class="titlecells" data-tooltip="Projectile weight in grains">Projectile Weight</td>
+                        <td>
+                            <input name="system.attributes.ballistics.weight" type="number"
+                                value="{{systemData.attributes.ballistics.weight}}" placeholder="fps" />
+                        </td>
+                    </tr>
+                    <tr>
+
+                        <td class="titlecells" data-tooltip="Projectile Caliber">Caliber</td>
+                        <td>
+                            <input name="system.attributes.ballistics.cal" type="text"
+                                value="{{systemData.attributes.ballistics.cal}}"  />
+                        </td>
+                        <td class="titlecells" data-tooltip="Projectile Diameter (00 = 9 x 0.330in)">Dia</td>
+                        <td>
+                            <input name="system.attributes.ballistics.dia" type="number"
+                                value="{{systemData.attributes.ballistics.dia}}"  />
+                        </td>
+                        <td class="titlecells" data-tooltip="FMJ Maximum Effective Range">Max Range</td>
+                        <td>
+                            <input name="system.attributes.ballistics.mer" type="number"
+                                value="{{systemData.attributes.ballistics.mer}}" />
+                        </td>
+                    </tr>
+                    <tr>
+
+                        <td class="titlecells" data-tooltip="Projectile Brand">Brand</td>
+                        <td>
+                            <input name="system.attributes.ballistics.brand" type="text"
+                                value="{{systemData.attributes.ballistics.brand}}"  />
+                        </td>
+                        <td class="titlecells" data-tooltip="Projectile Name">Name</td>
+                        <td>
+                            <input name="system.attributes.ballistics.name" type="text"
+                                value="{{systemData.attributes.ballistics.name}}" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+                    
+    </div>

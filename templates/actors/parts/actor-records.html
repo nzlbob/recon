@@ -1,0 +1,78 @@
+<ol class="inventory-list">
+ 
+<table class="greentable">
+<head>
+    <th style="text-align: right;" colspan="2" >
+        Exp Gained : {{actor.system.characteristics.expadd}} &emsp;
+        Exp Used : {{actor.system.characteristics.expsub}} &emsp;
+        Exp Total : {{actor.system.characteristics.exp}} 
+    </th>
+</head>
+
+    <body>
+        <tr>
+            <td>
+               
+                <li class="inventory-header flexrow">
+                    <h3 class="item-name flexrow">{{sections.record.label}}</h3>
+            
+            
+            <!--
+                    <div class="item-detail item-uses">{{localize "RECON.InventoryCapacity"}}</div>
+                    <div class="item-detail item-action">{{localize "RECON.InventoryUsage"}}</div>
+            -->
+                    {{#if isOwner}}
+                    <div class="item-controls">
+            
+                        {{#if sections.record.allowAdd}}
+                        <a style="flex-basis:45px" class=" item-create" title="{{localize "SFRPG.ActorSheet.Inventory.Item.Create"}}" {{#each sections.record.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
+                            <i class="fas fa-plus"></i> {{localize "RECON.InventoryAdd"}}
+                        </a>
+                        {{/if}}
+                    </div>
+                    {{/if}}
+                </li>
+            
+                <ol class="item-list">
+            
+            {{#each sections.record.items as |item iid|}}
+            {{> "systems/recon/templates/actors/parts/actor-records-item.html"  item=item}}
+            {{/each}}
+                </ol>
+
+            </td>
+            <td>
+
+                <li class="inventory-header flexrow">
+                    <h3 class="item-name flexrow">{{sections.award.label}}</h3>
+            
+            
+            <!--
+                    <div class="item-detail item-uses">{{localize "RECON.InventoryCapacity"}}</div>
+                    <div class="item-detail item-action">{{localize "RECON.InventoryUsage"}}</div>
+            -->
+                    {{#if isOwner}}
+                    <div class="item-controls">
+            
+                        {{#if sections.award.allowAdd}}
+                        <a style="flex-basis:45px" class="item-control item-create" title="{{localize "SFRPG.ActorSheet.Inventory.Item.Create"}}" {{#each sections.award.dataset as |v k|}}data-{{k}}="{{v}}"{{/each}}>
+                            <i class="fas fa-plus"></i> {{localize "RECON.InventoryAdd"}}
+                        </a>
+                        {{/if}}
+                    </div>
+                    {{/if}}
+                </li>
+            
+                <ol class="item-list">
+            
+            {{#each sections.award.items as |item iid|}}
+            {{> "systems/recon/templates/actors/parts/actor-records-item.html" ../../this  item=item}}
+            {{/each}}
+                </ol>
+
+            </td>
+        </tr>
+    </body>
+</table>
+    
+</ol>

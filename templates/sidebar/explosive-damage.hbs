@@ -1,0 +1,57 @@
+<div class="chat-card" {{#if tokenId}}data-token-id="{{tokenId}}" {{/if}}>
+    {{console "explosive-damage.hbs"}}
+    {{console this}}
+    <table>
+        <thead>
+            <tr>
+            <th colspan="5">
+                {{#if isHealing}}{{localize "RECON.Damage.Title.Healing"}}
+                {{else}}{{localize "RECON.Damage.Title.Damage"}}: {{item.name}}{{/if}}
+            </th>
+</tr>
+            <tr>
+            <th> Name</th>
+            <th style="text-align: center;"> Range</th>
+            <th style="text-align: center;" data-tooltip="Full Damage "  > F</th>
+            <th style="text-align: center;" data-tooltip="Reduced Damage for light cover or prone " > R</th>
+            <th  style="text-align: center;"  data-tooltip="Concussion Damage for protected cover "> C</th>
+</tr>
+
+        </thead>
+        <tbody>
+            {{console targetData}}
+            {{#each targetData as |target|}}
+
+            <tr  data-tooltip="{{target.damageroll._formula}}"   data-tokenid="{{target.token.id}}">
+                <td style="width: 60%;">
+                    {{target.token.name}}
+                </td>
+                <td style="width: 23%;text-align:center">
+                    {{target.distance}} ft.
+                </td>
+                <td class="apply-explosion" style="width: 13%;">
+
+                    <button style="width: 32px;padding:0px" data-tooltip="{{target.damage._formula}}" data-action="damage" data-item-id={{item._id}}
+                        data-value="{{target.damage.full}}">
+                        {{target.damage.full}} </button>
+
+                </td>
+                <td class="apply-explosion" style="width: 13%;">
+
+                    <button  style="width: 32px;padding:0px"  data-action="damage" data-item-id={{item._id}} data-value="{{target.damage.half}}">
+                        {{target.damage.half}}</button>
+
+                </td>
+                <td class="apply-explosion" style="width: 13%;">
+
+                    <button style="width: 32px;padding:0px"  data-action="damage" data-item-id={{item._id}} data-value="{{target.damage.third}}">
+                        {{target.damage.third}} </button>
+
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+
+</div>

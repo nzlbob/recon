@@ -1,0 +1,442 @@
+<form class="flexcol {{cssClass}}" autocomplete="off">
+
+    {{!-- Sheet Header --}}
+    {{console "actor-sheet 4"}}
+    {{console this}}
+    <header class="sheet-header">
+
+        <table class="CharHeaderTable">
+            <tbody>
+                <tr>
+                    <td colspan="2">
+                        <table class="SubCharHeaderTable">
+                            <tbody>
+                                <tr>
+                                    <td rowspan="3" class="rollstats"
+                                        style="background-color: rgb(104, 96, 30) ;width:65px; border: none;">
+                                        <a style="display:block;">
+                                            <img style="border: none;" src="systems/recon/images/RECON_03VTTlogo.webp"
+                                                title="{{data.name}}" height="130" width="120" />
+                                        </a>
+                                    </td>
+                                    <td class="titlecell">NAME</td>
+                                    <td colspan="5">
+                                        <input name="name" type="text" value="{{data.name}}" placeholder="Name" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="titlecell">Unit</td>
+                                    <td colspan="3">
+                                        <input name="system.characteristics.unit" type="text"
+                                            value="{{systemData.characteristics.unit}}" placeholder="Unit" />
+                                    </td>
+                                    <td class="titlecells">
+                                        MILITARY STATUS
+                                    </td>
+                                    <td>
+                                        <input name="system.mos.status" type="text" value="{{systemData.mos.status}}" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="titlecell">Rank</td>
+                                    <td>
+
+                                        <select  style="width: 130px;" name="system.characteristics.rank">
+                                            {{selectOptions config.ranks selected=systemData.characteristics.rank blank="Select Rank" localize=true}}
+
+                                        </select>
+
+                                    </td>
+                                    <td class="titlecells">
+                                        experience points
+                                    </td>
+                                    <td  >
+                                        <input style="width: 30px;" disabled value="{{systemData.characteristics.exp}}" />
+                                    </td>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <td colspan="7">
+
+                        <table class="SubCharHeaderTable">
+                            <tbody>
+                                <tr>
+                                    <td class="titlecells">
+                                        CURrent STrength
+                                    </td>
+                                    <td>
+                                        <input style="text-align: center;" disabled="true" type="text"
+                                            value="{{systemData.abilities.strength.value}}" />
+
+                                    </td>
+                                    <td class="titlecells">
+                                        Carrying Capacity
+                                    </td>
+                                    <td>
+                                        <input style="text-align: center;" disabled="true" type="text"
+                                            value=" {{systemData.attributes.gearweight}} / {{systemData.abilities.strength.value}} lb" />
+                                    </td>
+                                    <td data-tooltip="Run / Walk / Stealth / Crawl / Climb" class="titlecells">
+                                        Movement (R/W/S/C/C)
+                                    </td>
+                                    <td>
+                                        <input tyle="text-align: center;" disabled="true" type="text"
+                                            value="{{systemData.speed.run}}/{{systemData.speed.walk}}/{{systemData.speed.sneak}}/{{systemData.speed.crawl}}/{{systemData.speed.climb}}" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </td>
+
+        <td style="width:100px">
+            <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" height="100"
+                width="100" />
+        </td>
+        </tr>
+
+        </tbody>
+        </table>
+
+
+    </header>
+
+    {{!-- Sheet Tab Navigation --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="characteristics">Characteristics</a>
+        <a class="item" data-tab="skills">Skills</a>
+        <a class="item" data-tab="inventory">Equipment</a>
+        <a class="item" data-tab="records">Service Record</a>
+        <a class="item" data-tab="description">History</a>
+        <a class="item" data-tab="body">Body</a>
+       
+    </nav>
+
+
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body" style="overflow:scroll;" >
+        <div class="tab characteristics" data-group="primary" data-tab="characteristics">
+            <table class="CharHeaderTable">
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <div style="text-align: center;">***CHARACTERISTICS***</div>
+                            <table class="SubCharHeaderTable" cellpadding="0" cellspacing="0">
+                                <tbody>
+                                    <tr>
+                                        {{#each systemData.abilities as |rank type| }}
+                                        <td>
+                                            <table style="vertical-align: middle;" class="WoundsTable"
+                                                style="display: inline; border: none">
+
+                                                <body>
+                                                    <tr>
+                                                        <td style="width: 50%; height: 60%">
+                                                            <button style="height: 28px;vertical-align: middle;"
+                                                                class="rollmc" data-stat={{type}}
+                                                                data-tooltip-direction="UP"
+                                                                data-tooltip="Roll {{localize (append " RECON.Ability."
+                                                                type ) }} Check">{{localize (append "RECON.Ability."
+                                                                type ) }} </button>
+                                                        </td>
+                                                        <td>
+                                                            <input style="text-align: center;"
+                                                                name="system.abilities.{{type}}.base" type="number"
+                                                                value="{{ rank.base }}" placeholder="10" />
+                                                        </td>
+                                                    </tr>
+
+
+                                                </body>
+
+                                            </table>
+                                        </td>
+                                        {{/each}}
+                                    </tr>
+
+                                    <tr>
+                                        {{#each systemData.minorCharacteristics as |rank type| }}
+                                        <td>
+                                            <table class="WoundsTable" style="display: inline; border: none">
+
+                                                <body>
+                                                    <tr>
+                                                        <td style="width: 50%;">
+                                                            {{localize (append "RECON.MinorCharacteristics." type ) }}
+                                                        </td>
+                                                        <td rowspan="2">
+                                                            <input style="text-align: center;" name="{{ append "
+                                                                system.minorCharacteristics." type }}" type="text"
+                                                                value="{{ rank }}" placeholder="10" />
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+
+                                                        </td>
+
+                                                    </tr>
+                                                </body>
+
+                                            </table>
+                                        </td>
+                                        {{/each}}
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table class="WoundsTable"
+                                                style="display:contents ;table-layout: fixed; border: none; width: 100%;  ">
+
+                                                <body>
+                                                    <tr>
+                                                        <td>
+                                                            <div>{{localize "Primary MOS" }}</div>
+                                                        </td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <select style="width: 100%;" name="system.mos.primary">
+                                                                {{selectOptions config.mos.primary selected=systemData.mos.primary blank="Select MOS" localize=true}}
+
+                                                            </select>
+                                                        </td>
+                                                    </tr>
+
+                                                </body>
+
+                                            </table>
+                                        </td>
+                                        <td>
+                                            <table class="WoundsTable"
+                                                style="display:contents ; border: none; width: 100%;  ">
+
+                                                <body>
+                                                    <tr>
+                                                        <td>
+                                                            <div>{{localize "Secondary MOS" }}</div>
+                                                        </td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <div>
+                                                                <select style="width: 100%;"
+                                                                    name="system.mos.secondary">
+                                                                    {{selectOptions config.mos.secondary selected=systemData.mos.secondary blank="Select MOS" localize=true}}
+
+                                                                    
+                                                                </select>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+
+                                                </body>
+
+                                            </table>
+                                        </td>
+                                        <td>
+                                            <table class="WoundsTable" style="display: inline; border: none">
+
+                                                <body>
+                                                    <tr>
+                                                        <td>
+                                                            {{localize "Mercenary MOS" }}
+                                                        </td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <select style="width: 100%;" name="system.mos.mercenary">
+                                                                {{selectOptions config.mos.mercenary selected=systemData.mos.mercenary blank="Select MOS" localize=true}}
+
+                                                            </select>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+
+                                                    </tr>
+
+                                                </body>
+
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+
+                        </td>
+                        <td>
+                            <div style="text-align: center;">***WOUNDS***
+                                <a class="item-control" data-tooltip="Add Injury" data-row="add"
+                                    data-action="create_damage"><i class="fas fa-plus"></i> </a>
+                            </div>
+                            <table class="WoundsTable" style="display: inline; border: none">
+
+                                <tbody>
+                                    {{#each systemData.wounds as |rank type| }}
+                                    <tr class="item-control" data-row="{{type}}">
+
+                                        <td data-tooltip="Injury Amount" style="width:25% ;">
+                                            <input type="number" value="{{rank.damage}}" />
+                                        </td>
+                                        <td data-tooltip="Injury Location" style="width:75% ;">
+                                            <select  style="width: 100%;">
+                                                {{selectOptions ../config.hitloc selected=rank.location blank="Select" }}
+
+
+                                            </select>
+
+                                        </td>
+                                        <td>
+
+                                            <a class="item-control" data-tooltip="Remove Injury" data-row="{{type}}"
+                                                data-action="create_damage"> <i class="fas fa-trash"></i> </a>
+                                        </td>
+                                    </tr>
+                                    {{/each}}
+
+                                </tbody>
+                            </table>
+
+
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        {{!-- Biography Tab --}}
+        <div class="tab description" data-group="primary" data-tab="description">
+            {{editor biographyHTML target="system.biography" button=true editable=editable engine="prosemirror"}}
+        </div>
+
+        {{!-- Skills Tab --}}
+
+        {{!-- Body Tab --}}
+        <div class="tab body" data-group="primary" data-tab="body">
+            <map name="location-map" id="location-map">
+                <area shape="rect" coords="0,0,250,200" data-tooltip = "Head"  class = "barea1"  />
+                <area shape="rect" coords="0,201,250,400" data-tooltip = "Butt" class = "barea2"  />
+              </map>
+                <img class = "barzea" style="border: none;" src="systems/recon/images/icons/body.webp"
+                    height="400" width="250"  usemap="#location-map" />
+               
+
+                  
+        </div>
+
+        {{!-- Skills Tab --}}
+       
+        <div class="tab skills flexcol" data-group="primary" data-tab="skills">
+            {{> "systems/recon/templates/actors/parts/actor-skills.html" sections1=skills1 sections2=skills2}}
+        </div>
+       
+        {{!-- Equipment Tab --}}
+        <div class="tab inventory flexcol" data-group="primary" data-tab="inventory">
+           
+           
+            {{> "systems/recon/templates/actors/parts/actor-inventory.html" sections1=inventory1 sections2=inventory2 }}
+        
+        </div>
+       
+        {{!-- Records Tab --}}
+        <div class="tab records flexcol" data-group="primary" data-tab="records">
+            {{> "systems/recon/templates/actors/parts/actor-records.html" sections=records}}
+         </div>
+        <table>
+
+            <body>
+                <tr>
+                    <td>
+                        <div class="tab skills" data-group="primary" data-tab="skills">
+                            <ol class="item-list">
+                                {{#each data.items as |item id|}}
+                                <li class="item flexrow" data-item-id="{{item._id}}">
+                                    <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                                    <h4 class="item-name">{{item.name}}</h4>
+
+                                    <div class="item-use">
+                                        <button   class="item-button" >{{item.system.attributes.effectivness}}
+                                        </button>
+                                    </div>
+                                    <div class="item-controls">
+                                        <a class="item-control" title="{{ localize " RECON.ItemEdit" }}"
+                                            data-action="edit"><i class="fas fa-edit"></i></a>
+                                        <a class="item-control" title="{{ localize " RECON.ItemDelete" }}"
+                                            data-action="delete"><i class="fas fa-trash"></i></a>
+                                    </div>
+                                </li>
+                                {{/each}}
+                            </ol>
+                            <p>
+                                <a class="item-control" title="{{ localize " RECON.ItemCreate" }}"
+                                    data-action="create"><i class="fas fa-plus"></i> {{ localize "RECON.ItemCreate"
+                                    }}</a>
+                            </p>
+                        </div>
+                    </td>
+                    <td style="width: 50%;">
+
+                    </td>
+                </tr>
+            </body>
+        </table>
+
+        {{!-- Owned Items Tab --}}
+
+        <table>
+
+            <body>
+                <tr>
+                    <td>
+                        <div class="tab items" data-group="primary" data-tab="items">
+                            <ol class="item-list">
+                                {{#each data.items as |item id|}}
+                                <li class="item flexrow" data-item-id="{{item._id}}">
+                                    <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
+                                    <h4 class="item-name">{{item.name}}</h4>
+
+                                    <div class="item-use">
+                                        <button   class="item-button" >{{item.system.attributes.effectivness}}
+                                        </button>
+                                    </div>
+                                    <div class="item-controls">
+                                        <a class="item-control" title="{{ localize " RECON.ItemEdit" }}"
+                                            data-action="edit"><i class="fas fa-edit"></i></a>
+                                        <a class="item-control" title="{{ localize " RECON.ItemDelete" }}"
+                                            data-action="delete"><i class="fas fa-trash"></i></a>
+                                    </div>
+                                </li>
+                                {{/each}}
+                            </ol>
+                            <p>
+                                <a class="item-control" title="{{ localize " RECON.ItemCreate" }}"
+                                    data-action="create"><i class="fas fa-plus"></i> {{ localize "RECON.ItemCreate"
+                                    }}</a>
+                            </p>
+                        </div>
+                    </td>
+                    <td style="width: 50%;">
+
+                    </td>
+                </tr>
+            </body>
+        </table>
+        {{!-- Owned Records Tab --}}
+
+       
+
+    </section>
+</form>

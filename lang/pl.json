@@ -1,0 +1,39 @@
+{
+  "SETTINGS.ReconMacroShorthandN": "Skrócona Składnia Makr",
+  "SETTINGS.ReconMacroShorthandL": "Włącz skróconą składnię makr, która umożliwia bezpośrednie odwoływanie się do atrybutów, na przykład @str zamiast @attributes.str.label. Wyłącz te ustawienie, jeśli potrzebujesz możliwości odwoływania się do pełnego modelu atrybutów, na przykład @attributes.str.label.",
+  "SETTINGS.ReconInitFormulaN": "Wzór Inicjatywy",
+  "SETTINGS.ReconInitFormulaL": "Wprowadź wzór inicjatywy, na przykład d20+@dex",
+
+  "RECON.ItemCreate": "Stwórz Przedmiot",
+  "RECON.ItemEdit": "Zmień Przedmiot",
+  "RECON.ItemDelete": "Usuń Przedmiot",
+  "RECON.ItemNew": "Nowy Przedmiot",
+
+  "RECON.NotifyInitFormulaUpdated": "Wzór inicjatywy został uaktualniony na",
+  "RECON.NotifyInitFormulaInvalid": "Wzór inicjatywy jest niepoprawny",
+  "RECON.NotifyGroupDuplicate": "Grupa atrybutów już istnieje.",
+  "RECON.NotifyGroupAttrDuplicate": "Grupa atrybutów już występuje jako pojedynczy atrybut.",
+  "RECON.NotifyGroupAlphanumeric": "Nazwa grupy atrybutów nie może zawierać spacji ani kropek.",
+  "RECON.NotifyGroupReserved": "Grupa atrybutów \"{key}\" jest zarezerwowana i nie może być użyta.",
+  "RECON.NotifyAttrDuplicate": "Klucz atrybutu już występuje jako grupa atrybutów.",
+  "RECON.NotifyAttrInvalid": "Klucz atrybutu nie może zawierać spacji ani kropek.",
+
+  "RECON.ResourceMin": "Min",
+  "RECON.ResourceValue": "Wartość",
+  "RECON.ResourceMax": "Maks",
+
+  "RECON.DefineTemplate": "Ustaw jako Szablon",
+  "RECON.UnsetTemplate": "Odepnij Szablon",
+  "RECON.NoTemplate": "Bez Szablonu",
+
+  "RECON.AttributeKey": "Klucz Atrybutu",
+  "RECON.AttributeValue": "Wartość",
+  "RECON.AttributeLabel": "Etykieta",
+  "RECON.AttributeDtype": "Typ Danych",
+
+  "RECON.DeleteGroup": "Usunąć grupę?",
+  "RECON.DeleteGroupContent": "Czy chcesz usunąć tę grupę? Spowoduje to usunięcie następującej grupy i wszystkich powiązanych z nią atrybutów: ",
+
+  "RECON.Create": "Stwórz",
+  "RECON.New": "Nowy"
+}

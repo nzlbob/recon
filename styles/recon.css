@@ -1,0 +1,1218 @@
+.recon {
+  /* Sheet Tabs */
+  /* Items List */
+  /* Attributes */
+  @font-face {
+    font-family: Reconfont ;
+    src: url(../fonts/BookmanOSR.ttf);
+  }
+
+
+}
+
+:root {
+  --color-text-dark-primary: rgb(95, 80, 39);
+  --color-text-light-highlight: rgb(255, 234, 202);
+  --color-text-dark-secondary: rgb(95, 80, 39);
+  --color-text-light-secondary: rgb(255, 255, 255);
+}
+
+.barzea {
+  /*background:#fff;*/
+  display:block;
+ 
+  opacity:50;
+  
+  position:absolute;
+
+}
+.barea1 {
+
+  cursor:pointer
+}
+.barea2 {
+
+
+  cursor:pointer
+}
+
+.recon .window-content {
+  height: 100%;
+  padding: 5px;
+  overflow-y: hidden;
+  background-color: #f1f1f1;
+  background-image: none;
+  font-family: Reconfont;
+ /* background-image: url(../images/background.jpg);
+  background-size: 80%;*/
+}
+
+.recon .chat-card .item-card{
+
+
+}
+
+.recon form {
+  height: 100%;
+ 
+}
+
+/* ---------------------------------------- */
+/* Tables                                   */
+/* ---------------------------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.05);
+  border-top: 1px solid var(--color-border-light-tertiary);
+  border-bottom: 1px solid var(--color-border-light-tertiary);
+  margin: 0.5em 0;
+}
+table thead {
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--color-text-light-highlight);
+  text-shadow: 1px 1px var(--color-shadow-dark);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+table tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+table td:first-child {
+  padding-left: 2px;
+}
+table td,
+table th {
+  padding: 0.25em 0;
+}
+table.roll-table-rollable th button[data-action] {
+  display: inline-block;
+  background: none;
+  border: none;
+  width: unset;
+  padding: 0;
+  color: var(--color-text-light-highlight);
+}
+table.roll-table-rollable tr:not(.drawn) > td:first-child {
+  padding-left: 20px;
+}
+table.roll-table-rollable tr.drawn {
+  background: rgba(0, 0, 0, 0.15);
+}
+table.roll-table-rollable tr.drawn > td:first-child::before {
+  content: "\f023";
+  font-family: var(--font-awesome);
+  font-weight: bold;
+  font-size: var(--font-size-12);
+  padding-inline: 4px;
+}
+
+
+.dice-tooltip .dice-rolls .roll {
+  position: relative;
+  min-width: 24px;
+  line-height: 24px;
+  float: left;
+  margin-right: 1px;
+  background-image: url("../images/icons/svg/d10-grey.svg");
+  background-repeat: no-repeat;
+  background-size: 24px 24px;
+  font-size: var(--font-size-16);
+  color: #000;
+  font-weight: normal;
+  text-align: center;
+}
+.dice-tooltip .dice-rolls .roll:hover {
+  position: relative;
+  min-width: 30px;
+  line-height: 30px;
+  float: left;
+  margin-right: 1px;
+  background-image: url("../images/icons/svg/d10-grey.svg");
+  background-repeat: no-repeat;
+  background-size: 30px 30px;
+  font-size: var(--font-size-16);
+  color: #000;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 15px rgb(255, 0, 0);
+  cursor: pointer;
+}
+
+ .chat-message {
+  margin: 3px;
+  padding: px;
+  font-size: var(--font-size-14);
+  color: var(--color-text-dark-primary);
+ /* background: url(../ui/parchment.jpg) repeat;*/
+  background: #f1f1f1;
+/* border: 1px solid #6f6c66;
+  border-radius: 2px;*/
+}
+
+ .chat-message h4{
+  margin: 3px;
+  padding: px;
+  font-size: var(--font-size-14);
+  color: var(--color-text-dark-primary);
+ /* background: url(../ui/parchment.jpg) repeat;*/
+ /* background: #f1f1f1;
+ /* border: 2px solid #6f6c66;
+  border-radius: 5px;*/
+}
+
+.chat-message h2{
+  margin: 3px;
+  padding: px;
+  font-size: var(--font-size-18);
+  color: var(--color-text-dark-primary);
+ /* background: url(../ui/parchment.jpg) repeat;*/
+  background: #f1f1f1;
+ /* border: 2px solid #6f6c66;
+  border-radius: 5px;*/
+}
+
+.chat-message h3{
+  margin: 3px;
+  padding: px;
+  font-size: var(--font-size-18);
+  color: var(--color-text-dark-primary);
+ /* background: url(../ui/parchment.jpg) repeat;*/
+  background: #e1e1e1;
+ /* border: 2px solid #6f6c66;
+  border-radius: 5px;*/
+}
+
+/* Single Chat Message */
+.chat-message {
+  margin: 3px;
+  padding: 5px;
+  font-size: var(--font-size-14);
+  color: var(--color-text-dark-primary);
+  background: url(../images/ui/parchment.jpg) repeat;
+  border: 2px solid #6f6c66;
+  border-radius: 5px;
+  background-color: #bdab80;
+}
+.chat-message .message-header {
+  line-height: 20px;
+  color: var(--color-text-dark-secondary);
+}
+.chat-message .message-header .message-sender {
+  flex: 3;
+  margin: 0;
+  white-space: nowrap;
+}
+.chat-message .message-header .message-metadata {
+  flex: 2;
+  text-align: right;
+  font-size: var(--font-size-12);
+}
+.chat-message .message-header .flavor-text,
+.chat-message .message-header .whisper-to {
+  flex: 0 0 100%;
+  font-size: var(--font-size-12);
+}
+.chat-message .message-content {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  word-break: break-word;
+}
+.chat-message.emote {
+ /* background: #f3edde;*/
+  border: 2px solid #887c5d;
+}
+.chat-message.whisper {
+ /* background: #e8e8ef;*/
+  border: 2px solid #545469;
+}
+.chat-message.blind {
+ /* background: #f5eaf5;*/
+  border: 2px solid #6b476b;
+}
+.chat-message .cards-notification {
+  align-items: center;
+}
+.chat-message .cards-notification > .icon {
+  flex: 0 0 32px;
+  height: 32px;
+  margin-right: 8px;
+}
+.chat-message .cards-notification > p {
+  margin: 0;
+}
+/* New Chat Message Form */
+#chat-form {
+  height: 100px;
+  flex: 0 0 100px;
+  margin: 0 6px 6px;
+}
+#chat-form textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  font-family: var(--font-primary);
+  background: url(../ui/parchment.jpg) repeat;
+}
+/* Roll Table Results */
+.chat-message .table-draw .table-description {
+  border-top: 1px solid var(--color-border-light-primary);
+  color: var(--color-text-dark-secondary);
+  font-size: var(--font-size-12);
+  padding: 5px 0;
+}
+.chat-message .table-draw .table-results {
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+}
+.chat-message .table-draw .table-results .table-result {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-light-primary);
+  padding: 3px 0;
+}
+.chat-message .table-draw .table-results .table-result img.result-image {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  object-fit: cover;
+}
+.chat-message .table-draw .table-results .table-result .result-text {
+  margin: 0;
+  padding: 0;
+  line-height: 16px;
+}
+.chat-message .table-draw .table-results .table-result:last-child {
+  border-bottom: none;
+}
+/** Card Draws */
+.chat-message .card-draw {
+  align-items: center;
+}
+.chat-message .card-draw .card-face {
+  height: 48px;
+  flex: 0;
+  margin-right: 8px;
+}
+.chat-message .card-draw .card-name {
+  line-height: 48px;
+  margin: 0;
+  font-weight: bold;
+}
+/* Popped-out Message */
+.chat-popout .window-content {
+  padding: 1px;
+}
+
+/*---------------------------------------*/
+
+
+table.SubCharHeaderTable {
+  font-family: Reconfont;
+  border: none;   /*2px solid #000000; */
+  width: 100%;
+
+  text-align: centre;
+
+  padding: 0;
+}
+
+
+.recon table.CharHeaderTable {
+  font-family: Arial, Helvetica, sans-serif;
+  border: 3px solid #000000;
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+
+ /* display: inline-table;*/
+
+}
+.recon table.CharHeaderTable td, table.CharHeaderTable th {
+  border: 4px solid #000000;
+  padding: 0px 0px;
+  vertical-align: top 
+}
+.recon table.CharHeaderTable tbody td {
+  font-size: 13px;
+}
+
+.recon table.SubCharHeaderTable {
+  font-family: Reconfont;
+  border: none;   /*2px solid #000000; */
+  width: 100%;
+  
+  text-align: left;
+  border-collapse: separate ;
+  background-color: inherit;
+  display: block ;
+  padding: 0;
+}
+.recon table.SubCharHeaderTable td, table.SubCharHeaderTable th {
+  
+  border: 0px solid #000000;
+  padding: 0px 0px;
+}
+.recon table.SubCharHeaderTable tbody td {
+  font-size: 13px;
+  padding: 0px 0px;
+}
+
+.recon table.SubCharHeaderTable .titlecell {
+  width: 60px;
+  background-color: rgb(180, 180, 180);
+  text-transform: uppercase;
+}
+.recon table.SubCharHeaderTable .titlecells {
+  width: 60px;
+  background-color: rgb(180, 180, 180);
+  text-transform: uppercase;
+  font-size: smaller;
+}
+
+.recon.sheet.item table.SubCharHeaderTable .titlecells {
+
+  background-color: rgb(180, 180, 180);
+  text-transform: uppercase;
+  font-size: smaller;
+}
+
+
+.recon table.WoundsTable {
+  /*font-family: Arial, Helvetica, sans-serif;*/
+  border: 0px solid #000000;
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+
+ /* display: inline-table;*/
+
+}
+.recon table.WoundsTable td, table.WoundsTable th {
+  border: 0px solid #ffffff;
+  padding: 0px 0px;
+}
+.recon table.WoundsTable tbody td {
+  font-size: 13px;
+}
+
+.recon .sheet-header {
+  flex: 0 0 124px;
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 1px;
+  vertical-align: top;
+}
+.recon .sheet-header .profile-img {
+  flex: 0 0 100px;
+  height: 100px;
+  margin-right: 10px;
+}
+.recon .sheet-header .header-fields {
+  flex: 1;
+  height: 100px;
+}
+.recon .sheet-header h1.charname {
+  height: 50px;
+  padding: 0px;
+  margin: 5px 0;
+  border-bottom: 0;
+}
+.recon .sheet-header h1.charname input {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.recon .resource {
+  width: 50%;
+  height: 40px;
+  margin-top: 10px;
+  float: left;
+  text-align: center;
+}
+.recon .resource input {
+  width: 100px;
+  height: 22px;
+}
+.recon .tabs {
+  flex: 0 0 16px;
+  border-top: 1px solid #AAA;
+  border-bottom: 1px solid #AAA;
+}
+
+.recon .inventory-list {
+  line-height: 16px;
+  font-weight: bold;
+  font-size: 14px;
+  font-family: Reconfont;
+  border: none;   /*2px solid #000000; */
+  width: 100%;
+ /* height: 60px;*/
+  text-align: left;
+  border-collapse: separate ;
+  background-color: inherit;
+  display: inline;
+  padding: 0;
+
+
+
+}
+.recon .inventory-list h3 {
+  line-height: 16px;
+  font-weight: bold;
+  font-family: inherit;
+  font-family: Reconfont;
+  border: none;   /*2px solid #000000; */
+  width: 100%;
+ /* height: 60px;*/
+  text-align: left;
+  border-collapse: separate ;
+  background-color: inherit;
+  display: inline;
+  padding: 0;
+
+}
+
+
+.recon .tabs .item {
+  line-height: 16px;
+  font-weight: bold;
+}
+.recon .tabs .item.active {
+  text-decoration: underline;
+  text-shadow: none;
+}
+.recon .sheet-body {
+  overflow: hidden;
+}
+
+
+.recon .greentable {
+  border: 2px solid #6D7745;
+  width: 100%;
+  text-align: left;
+}
+.recon .greentable td, table.greentable th {
+  border: 4px solid #6D7745;
+  padding: 0px 7px;
+  width: 50%;
+  vertical-align: top;
+}
+
+
+.recon .sheet-body .tab {
+  height: 100%;
+  overflow-y: auto;
+}
+.recon .editor,
+.recon .editor-content {
+  height: 100%;
+}
+.recon .item-list {
+  list-style: none;
+  margin: 1px 0;
+  padding: 0;
+  overflow-y: auto;
+}
+.recon .item-list .item {
+  min-height: 14px;
+  line-height: 14px;
+  padding: 1px 0;
+  border-bottom: 1px solid #BBB;
+  align-items: stretch;
+}
+.recon .item-list .item img {
+  flex: 0 0 18px;
+  margin-right: 5px;
+  height: 14px;
+  width: 30px;
+}
+.recon .item-list .item-name {
+  margin: 0;
+}
+.recon  .item-controls {
+  flex: 0 0 36px;
+  text-align: right;
+}
+
+.recon .greentable .item-controls {
+  flex: 0 0 50%;
+  text-align: right;
+}
+.recon .item-list .item-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: center;
+  flex: 2;
+  justify-content: flex-start;
+}
+.recon .item-list .item-button {
+  line-height: 1;
+  font-size: 11px;
+  flex: none;
+  width: auto;
+}
+.recon .item-use .item-button {
+  line-height: 1;
+  font-size: 11px;
+  flex: none;
+  width: auto;
+}
+
+.recon .attributes {
+  position: relative;
+}
+.recon .attributes .attribute-control,
+.recon .attributes .group-control {
+  flex: 0 0 20px;
+  text-align: center;
+  line-height: 28px;
+  border: none;
+}
+.recon .attributes .attribute-roll {
+  flex: 0 0 20px;
+  text-align: center;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.recon .attributes .group-prefix {
+  height: 31px;
+  margin-right: 10px;
+}
+.recon .attributes .button {
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.1);
+  border: 2px groove #f0f0e0;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 28px;
+  display: block;
+}
+.recon .attributes .attribute-key {
+  background: transparent;
+  border: none;
+}
+.recon .attributes-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  align-items: center;
+  padding: 0 5px;
+  margin: 5px 0;
+  background: #cfcdc2;
+  border: 1px solid #AAA;
+  border-radius: 2px;
+  text-align: left;
+  font-weight: bold;
+}
+.recon .attributes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.recon .attributes-list li > * {
+  margin: 0 3px;
+  height: 28px;
+  line-height: 24px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #AAA;
+}
+.recon .attributes-list .attribute-col label {
+  font-size: 10px;
+  text-align: center;
+  line-height: 1;
+}
+.recon .attributes-list .attribute-col input {
+  font-size: 11px;
+  text-align: center;
+  line-height: 1;
+  height: 50%;
+}
+.recon .attribute input[type="text"]::placeholder,
+.recon .group-header input[type="text"]::placeholder {
+  opacity: 0;
+  transition: opacity 0.25s ease-in-out;
+}
+.recon .attribute input[type="text"]:focus::placeholder,
+.recon .group-header input[type="text"]:focus::placeholder {
+  opacity: 1;
+}
+.recon .group-controls {
+  margin: 1px;
+}
+.recon .groups-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.recon .group {
+  margin: 5px 0 0;
+  padding: 0;
+}
+.recon .group-header {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid #AAA;
+  border-radius: 2px;
+  padding: 2px 5px;
+}
+.recon .group-key,
+.recon .group-label {
+  font-weight: bold;
+  border: none;
+  border-bottom: 1px solid #AAA;
+  background: transparent;
+  border-radius: 0;
+  margin-right: 6px;
+}
+.recon .group-key {
+  opacity: 0.75;
+}
+.recon .group-label {
+  flex: 2;
+}
+.recon .group-dtype {
+  height: 24px;
+  flex: 0 0 116px;
+  margin: 0 5px;
+}
+.recon.sheet.actor {
+  font-family: Reconfont;
+  min-width: 500px;
+  min-height: 420px;
+}
+.recon.sheet.item {
+  font-family: Reconfont;
+  min-width: 200px;
+  min-height: 300px;
+}
+.recon.sheet.item .itemimage img{
+display: block;
+
+width: auto;
+height: auto;
+}
+.recon.sheet.item .awardimg img{
+  display: block;
+  
+  width: auto;
+  height: 100px;
+  }
+.chat-message table.situationmodtable {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #D0D0D0;
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+}
+.chat-message table.situationmodtable td, table.situationmodtable th {
+  padding: 0px 1px;
+}
+.chat-message table.situationmodtable tbody td {
+  font-size: 12px;
+  font-weight: bold;
+}
+.chat-message table.situationmodtable tr:nth-child(even) {
+  background: #EEEEEE;
+}
+.chat-message table.situationmodtable tfoot td {
+  font-size: 14px;
+}
+.chat-message table.situationmodtable tfoot .links {
+  text-align: right;
+}
+.chat-message table.situationmodtable tfoot .links a{
+  display: inline-block;
+  background: #1C6EA4;
+  color: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+/* ----------------------------------------- */
+/* Utility Classes
+/* ----------------------------------------- */
+.hidden {
+  display: none;
+}
+.dice-roll {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  justify-content: space-around;
+}
+.dice-roll > * {
+  flex: 1;
+}
+.dice-roll > .flex0 {
+  display: block;
+  flex: 0;
+}
+.dice-roll > .flex1 {
+  flex: 1;
+}
+.dice-roll > .flex2 {
+  flex: 2;
+}
+.dice-roll > .flex3 {
+  flex: 3;
+}
+.dice-roll .dice-result,
+.dice-roll .dice-tooltip {
+  flex: 0 0 100%;
+}
+.dice-roll .dice-tooltip {
+  display: none;
+  order: 1;
+}
+.dice-roll .dice-tooltip.expanded {
+  display: block;
+}
+.dice-roll .dice-result {
+  order: 2;
+}
+.dice-roll .dice-formula,
+.dice-roll .dice-total {
+  flex: 0 0 100%;
+  position: relative;
+  margin: 0;
+  line-height: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-border-light-2);
+  border-radius: 3px;
+  box-shadow: 0 0 2px #FFF inset;
+  word-break: break-all;
+}
+.dice-roll .dice-formula {
+  margin-bottom: 5px;
+}
+.dice-roll .dice-total {
+  flex: 0;
+  font-size: var(--font-size-20);
+  font-weight: bold;
+}
+.dice-roll .dice-total.success {
+  color: green;
+}
+.dice-roll .dice-total.failure {
+  color: red;
+}
+.dice-roll + .dice-roll {
+  margin-top: 5px;
+}
+/** Inline Roll Tooltip */
+.inline-roll .dice-tooltip {
+  width: 280px;
+  position: fixed;
+  background: url(../ui/parchment.jpg) repeat;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 5px;
+  padding: 5px 5px 0;
+  box-shadow: 0 0 10px var(--color-shadow-dark);
+}
+.inline-roll:hover .dice-tooltip {
+  text-shadow: none;
+}
+/**
+ * Legacy Tooltip Code
+ */
+.dice-roll .dice-part:hover > .dice-tooltip {
+  display: block;
+}
+.dice-roll .dice-part.die {
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-roll .dice-part .dice-tooltip {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  line-height: 26px;
+  padding: 0 2px;
+  background: #444;
+  font-size: var(--font-size-14);
+  color: var(--color-text-light-4);
+}
+.dice-roll .dice-tooltip .reroll {
+  color: var(--color-text-dark-6);
+  text-decoration: line-through;
+}
+.dice-roll .dice-tooltip .fail {
+  color: red;
+}
+.dice-roll .dice-tooltip .crit {
+  color: lightgreen;
+}
+.dice-roll .dice-flavor {
+  text-align: right;
+  font-size: var(--font-size-12);
+}
+.message.ic .dice-roll {
+  font-style: normal;
+}
+/* ----------------------------------------- */
+/*  Dice Tooltip
+/* ----------------------------------------- */
+.dice-tooltip .part-header {
+  margin: 0;
+  line-height: 24px;
+  border-bottom: 1px solid var(--color-text-light-6);
+}
+.dice-tooltip .part-header .part-method {
+  flex: none;
+  margin-right: 4px;
+}
+.dice-tooltip .part-header .part-formula {
+  font-weight: bold;
+  flex: 1;
+}
+.dice-tooltip .part-header .part-flavor {
+  flex: none;
+  margin-right: 5px;
+  font-size: var(--font-size-12);
+  color: var(--color-text-dark-secondary);
+}
+.dice-tooltip .part-header .part-total {
+  flex: none;
+  font-size: var(--font-size-16);
+  font-weight: bold;
+  padding: 0 5px;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-text-light-6);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+}
+.dice-tooltip .dice-rolls {
+  list-style: none;
+  margin: 5px 0;
+  padding: 0;
+  overflow: hidden;
+}
+.dice-tooltip .dice-rolls .roll {
+  position: relative;
+  min-width: 24px;
+  line-height: 24px;
+  float: left;
+  margin-right: 1px;
+  background-image: url("../images/icons/svg/d6-grey.svg");
+  background-repeat: no-repeat;
+  background-size: 24px 24px;
+  font-size: var(--font-size-16);
+  color: #000;
+  font-weight: bold;
+  text-align: center;
+}
+.dice-tooltip .dice-rolls .roll.d4 {
+  background-image: url("../images/icons/svg/d4-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d6 {
+  background-image: url("../images/icons/svg/d6-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d8 {
+  background-image: url("../images/icons/svg/d8-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d10 {
+  background-image: url("../images/icons/svg/d10-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d12 {
+  background-image: url("../images/icons/svg/d12-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d20 {
+  background-image: url("../images/icons/svg/d20-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.success,
+.dice-tooltip .dice-rolls .roll.max {
+  color: #18520b;
+  filter: sepia(0.5) hue-rotate(60deg);
+}
+.dice-tooltip .dice-rolls .roll.failure,
+.dice-tooltip .dice-rolls .roll.min {
+  color: #aa0200;
+  filter: sepia(0.5) hue-rotate(-60deg);
+}
+.dice-tooltip .dice-rolls .roll.discarded,
+.dice-tooltip .dice-rolls .roll.rerolled {
+  color: inherit;
+  filter: sepia(0.5) contrast(0.75) opacity(0.4);
+}
+.dice-tooltip .dice-rolls .roll.exploded:before {
+  font-size: 0.5rem;
+  font-family: var(--font-awesome);
+  content: "\f666";
+  position: absolute;
+  top: -8px;
+  right: 0;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  display: inline-block;
+}
+
+/* ----------------------------------------- */
+/*  Left UI: Game Date Control               */
+/* ----------------------------------------- */
+
+#recon-game-date {
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+#recon-game-date input[type="date"] {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  pointer-events: auto;
+}
+
+#recon-game-date input[type="date"]:disabled {
+  opacity: 0.75;
+}
+
+
+/* ----------------------------------------- */
+/* Utility Classes
+/* ----------------------------------------- */
+.hidden {
+  display: none;
+}
+.dice-roll {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  justify-content: space-around;
+}
+.dice-roll > * {
+  flex: 1;
+}
+.dice-roll > .flex0 {
+  display: block;
+  flex: 0;
+}
+.dice-roll > .flex1 {
+  flex: 1;
+}
+.dice-roll > .flex2 {
+  flex: 2;
+}
+.dice-roll > .flex3 {
+  flex: 3;
+}
+.dice-roll .dice-result,
+.dice-roll .dice-tooltip {
+  flex: 0 0 100%;
+}
+.dice-roll .dice-tooltip {
+  display: none;
+  order: 1;
+}
+.dice-roll .dice-tooltip.expanded {
+  display: block;
+}
+.dice-roll .dice-result {
+  order: 2;
+}
+.dice-roll .dice-formula,
+.dice-roll .dice-total {
+  flex: 0 0 100%;
+  position: relative;
+  margin: 0;
+  line-height: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-border-light-2);
+  border-radius: 3px;
+  box-shadow: 0 0 2px #FFF inset;
+  word-break: break-all;
+}
+.dice-roll .dice-formula {
+  margin-bottom: 5px;
+}
+.dice-roll .dice-total {
+  flex: 0;
+  font-size: var(--font-size-20);
+  font-weight: bold;
+}
+.dice-roll .dice-total.success {
+  color: green;
+}
+.dice-roll .dice-total.failure {
+  color: red;
+}
+.dice-roll + .dice-roll {
+  margin-top: 5px;
+}
+/** Inline Roll Tooltip */
+.inline-roll .dice-tooltip {
+  width: 280px;
+  position: fixed;
+  background: url(../ui/parchment.jpg) repeat;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 5px;
+  padding: 5px 5px 0;
+  box-shadow: 0 0 10px var(--color-shadow-dark);
+}
+.inline-roll:hover .dice-tooltip {
+  text-shadow: none;
+}
+/**
+ * Legacy Tooltip Code
+ */
+.dice-roll .dice-part:hover > .dice-tooltip {
+  display: block;
+}
+.dice-roll .dice-part.die {
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-roll .dice-part .dice-tooltip {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  line-height: 26px;
+  padding: 0 2px;
+  background: #444;
+  font-size: var(--font-size-14);
+  color: var(--color-text-light-4);
+}
+.dice-roll .dice-tooltip .reroll {
+  color: var(--color-text-dark-6);
+  text-decoration: line-through;
+}
+.dice-roll .dice-tooltip .fail {
+  color: red;
+}
+.dice-roll .dice-tooltip .crit {
+  color: lightgreen;
+}
+.dice-roll .dice-flavor {
+  text-align: right;
+  font-size: var(--font-size-12);
+}
+.message.ic .dice-roll {
+  font-style: normal;
+}
+/* ----------------------------------------- */
+/*  Dice Tooltip
+/* ----------------------------------------- */
+.dice-tooltip .part-header {
+  margin: 0;
+  line-height: 24px;
+  border-bottom: 1px solid var(--color-text-light-6);
+}
+.dice-tooltip .part-header .part-method {
+  flex: none;
+  margin-right: 4px;
+}
+.dice-tooltip .part-header .part-formula {
+  font-weight: bold;
+  flex: 1;
+}
+.dice-tooltip .part-header .part-flavor {
+  flex: none;
+  margin-right: 5px;
+  font-size: var(--font-size-12);
+  color: var(--color-text-dark-secondary);
+}
+.dice-tooltip .part-header .part-total {
+  flex: none;
+  font-size: var(--font-size-16);
+  font-weight: bold;
+  padding: 0 5px;
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-text-light-6);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+}
+.dice-tooltip .dice-rolls {
+  list-style: none;
+  margin: 5px 0;
+  padding: 0;
+  overflow: hidden;
+}
+.dice-tooltip .dice-rolls .roll {
+  position: relative;
+  min-width: 24px;
+  line-height: 24px;
+  float: left;
+  margin-right: 1px;
+  background-image: url("../images/icons/svg/d6-grey.svg");
+  background-repeat: no-repeat;
+  background-size: 24px 24px;
+  font-size: var(--font-size-16);
+  color: #000;
+  font-weight: bold;
+  text-align: center;
+}
+.dice-tooltip .dice-rolls .roll.d4 {
+  background-image: url("../images/icons/svg/d4-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d6 {
+  background-image: url("../images/icons/svg/d6-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d8 {
+  background-image: url("../images/icons/svg/d8-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d10 {
+  background-image: url("../images/icons/svg/d10-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d12 {
+  background-image: url("../images/icons/svg/d12-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.d20 {
+  background-image: url("../images/icons/svg/d20-grey.svg");
+}
+.dice-tooltip .dice-rolls .roll.success,
+.dice-tooltip .dice-rolls .roll.max {
+  color: #18520b;
+  filter: sepia(0.5) hue-rotate(60deg);
+}
+.dice-tooltip .dice-rolls .roll.failure,
+.dice-tooltip .dice-rolls .roll.min {
+  color: #aa0200;
+  filter: sepia(0.5) hue-rotate(-60deg);
+}
+.dice-tooltip .dice-rolls .roll.discarded,
+.dice-tooltip .dice-rolls .roll.rerolled {
+  color: inherit;
+  filter: sepia(0.5) contrast(0.75) opacity(0.4);
+}
+.dice-tooltip .dice-rolls .roll.exploded:before {
+  font-size: 0.5rem;
+  font-family: var(--font-awesome);
+  content: "\f666";
+  position: absolute;
+  top: -8px;
+  right: 0;
+}

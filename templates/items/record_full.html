@@ -1,0 +1,101 @@
+<form class="flexcol " autocomplete="off">
+    {{console this}}
+    <header style="flex-grow: 0;">
+        <table class="SubCharHeaderTable">
+            <tbody>
+                <tr>
+
+                    <td class="titlecells">TYPE</td>
+
+                    <td style="text-align: left;">
+                        <label>{{ localize (append "RECON.Items.Categories." item.type)}} </label>
+                    </td>
+
+
+
+                </tr>
+
+                <tr>
+                    <td class="itemimage" colspan="4">
+                        <img class="skill-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+                    </td>
+                <tr>
+                <tr>
+                    <td colspan="4">
+                        <input name="name" type="text" value="{{data.name}}" placeholder="Name" />
+                    </td>
+                <tr>
+
+
+
+
+            <tbody>
+        </table>
+
+
+
+    </header>
+
+    {{!-- Sheet Tab Navigation --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="description">Description</a>
+        <a class="item" data-tab="attributes">Attributes</a>
+    </nav>
+
+    {{!-- Sheet Body --}}
+    <section class="sheet-body"  >
+
+        {{!-- Description Tab --}}
+        <div class="tab" data-group="primary" data-tab="description">
+            {{editor descriptionHTML target="system.description" button=true editable=editable engine="prosemirror"}}
+        </div>
+
+        {{!-- Attributes Tab --}}
+        <div class="tab" data-group="primary" data-tab="attributes">
+        <table class="SubCharHeaderTable">
+            <tbody>
+
+ 
+
+                <tr>
+                    <td class="titlecells">Date</td>
+                    <td >
+                        <input  name="system.date" type="date" value="{{dateValue}}" max="{{today}}" />
+
+                    </td>
+
+
+                </tr>
+                <tr>
+                    <td class="titlecells">XP</td>
+                    <td >
+                        <input disabled name="system.exp.value" type="number"
+                            value="{{systemData.exp.value}}"  />
+
+                    </td>
+                <tr>
+                    <td class="titlecells">Bonus</td>
+                    <td >
+                        <input  name="system.exp.bonus" type="number"
+                            value="{{systemData.exp.bonus}}"  />
+
+                    </td>
+
+                </tr>
+                {{#each systemData.exp.actions as |value action|}}
+                <tr>
+                    <td >
+                        {{localize (append "RECON.exp.values." action) }}
+                    </td>
+                   <td >
+                        <input  name="system.exp.actions.{{action}}" type="number"
+                            value="{{value}}"  />
+                    </td>
+                    <td >
+                        {{localize (append "RECON.exp.description." action) }}
+                    </td>
+                </tr>
+{{/each}}
+
+            </tbody>
+        </table></div>

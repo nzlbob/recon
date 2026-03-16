@@ -1,0 +1,104 @@
+<div class="chat-card" {{#if tokenId}}data-token-id="{{tokenId}}" {{/if}}>
+    {{console "grenade.hbs"}}
+    {{console this}}
+    <table  >
+        <thead>
+            {{#if isThrown}}
+            <tr>
+                <td> {{item.system.skill}}: {{item.name}}</td>
+                <td> Skill: {{skill.system.attributes.effectivness}}</td>
+            </tr>
+
+            {{else}}
+            <tr>
+                <td> {{item.system.skill}}: {{item.name}}</td>
+                <td> Skill: {{skill.system.attributes.effectivness}}</td>
+            </tr>
+            {{/if}}
+            <tr>
+                <td> {{localize "Range: "}}: {{templateData.range}}</td>
+                <td></td>
+            </tr>
+
+
+        </thead>
+        <tbody>
+            <tr   >
+                <td colspan="2" style="padding: 0px; line-height:16px " >
+                    <table class="situationmodtable"  >
+                        <tr  data-tooltip="Target is" >
+                            {{#each attackModData.target as |position|}}
+                            <td >
+                                {{position.description}}
+                            </td>
+                            {{/each}}
+                            
+                        </tr>
+                        <tr  data-tooltip="Target is" >
+                            {{#each attackModData.target as |position|}}
+                            <td   >
+                                {{position.bonus}}
+                            </td>
+                            {{/each}}
+                            
+                        </tr>
+                        <tr   data-tooltip="Marksman is"  >
+                            {{#each attackModData.marksman as |position|}}
+                            <td >
+                                {{position.description}}
+                            </td>
+                            {{/each}}
+                            
+                        </tr>
+                        <tr   data-tooltip="Marksman is" style="text-align: center;"  >
+                            {{#each attackModData.marksman as |position|}}
+                            <td >
+                                {{position.bonus}}
+                            </td>
+                            {{/each}}
+                            
+                        </tr>
+
+
+                    </table>
+                </td>
+            </tr>
+            <td>
+                <div class="dice-roll" data-action="expandRoll">
+                    <div class="dice-result">
+                        <div class="dice-formula">{{rolls.formula}}</div>
+                        <div class="dice-tooltip">
+                            {{#each rolls.dice as |rolled|}}
+                            <section class="tooltip-part">
+                                <div class="dice">
+                                    <header class="part-header flexrow">
+                                        <span class="part-formula">{{rolled.formula}}</span>
+                                        <span class="part-total">{{rolled.total}}</span>
+                                    </header>
+                                    <ol class="dice-rolls">
+                                        {{#each rolled.results as |die|}}
+                                        <li class="roll die d{{../rolled.faces}} ">{{die.result}}</li>
+                                        {{/each}}
+                                    </ol>
+                                </div>
+                            </section>
+                            {{/each}}
+                        </div>
+                        <h4 class="dice-total">{{rolls.total}} </h4>
+                    </div>
+                </div>
+            </td>
+            <td>
+               <div class="flexrow apply-grenade">
+                    <button data-action="hit" data-templateid="{{templateData.template.id}}" data-itemid="{{item.id}}"  data-tokenid="{{token.id}}" >{{ localize "Hit" }}</button>
+                </div>
+                <div class="flexrow apply-grenade">
+                    {{console item.id}}
+                    <button type="button" data-action="miss" data-templateid="{{templateData.template.id}}" data-itemid="{{item.id}}" data-tokenid="{{token.id}}">{{localize
+                        "Miss"}}</button>
+                </div>
+            </td>
+
+        </tbody>
+    </table>
+</div>

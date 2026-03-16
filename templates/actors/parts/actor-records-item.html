@@ -1,0 +1,13 @@
+<li class="item flexrow" data-item-id="{{item._id}}">
+   <div style="flex-basis: 30%; max-width: 70px; " >{{item.system.date}} </div> 
+    <h4 style="flex-basis: 30%;"class="item-name">{{item.name}}</h4>
+
+   
+    <div style="flex-basis: 20%;" class="item-controls">
+       
+        <a class="item-control" data-tooltip="{{ localize " RECON.ActorSheet.Inventory.Item.ItemEdit" }}"
+            data-action="edit"><i class="fas fa-edit"></i></a>
+        <a class="item-control" data-tooltip="{{ localize " RECON.ActorSheet.Inventory.Item.ItemDelete" }}"
+            data-action="delete"><i class="fas fa-trash"></i></a>
+    </div>
+</li>
